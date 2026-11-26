@@ -1,0 +1,7 @@
+scenario,policy,target_channel,training_agents,variation_source,target_selection_rate_mean,target_selection_rate_std
+targeted_fixed,Greedy,Channel 3,0,evaluation_seeds,0.12111111111111111,0.015633107621898585
+targeted_fixed,Round-Robin,Channel 3,0,evaluation_seeds,0.25,0.0
+targeted_fixed,DQN,Channel 3,10,training_agent_seeds,0.2,0.42163702135578396
+targeted_intermittent,Greedy,Channel 3,0,evaluation_seeds,0.21166666666666664,0.02237053680865937
+targeted_intermittent,Round-Robin,Channel 3,0,evaluation_seeds,0.25,0.0
+targeted_intermittent,DQN,Channel 3,10,training_agent_seeds,0.2,0.42163702135578396

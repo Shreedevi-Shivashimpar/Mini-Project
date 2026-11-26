@@ -1,0 +1,86 @@
+{
+  "simulation": {
+    "channel_count": 4,
+    "bits_per_batch": 32768,
+    "episode_length": 40,
+    "training_episodes": 100,
+    "training_replicates": 10,
+    "training_seed_start": 1000,
+    "training_agent_seed_start": 2000,
+    "evaluation_seed_start": 5000,
+    "evaluation_runs": 50,
+    "initial_detection_estimate": 0.5,
+    "initial_qber_estimate": 0.05,
+    "estimate_smoothing": 0.25,
+    "evidence_reference_sifted_bits": 1000,
+    "channel_switch_cost": 0.5,
+    "reward_scale": 1000.0,
+    "error_penalty": 4.0
+  },
+  "channels": [
+    {
+      "name": "Channel 1",
+      "transmission": 0.00636,
+      "noise_qber": 0.0144,
+      "transmission_drift": 0.0012,
+      "noise_drift": 0.003,
+      "abrupt_transmission_change": [-0.0015, 0.0015],
+      "abrupt_noise_change": [-0.006, 0.006]
+    },
+    {
+      "name": "Channel 2",
+      "transmission": 0.0054,
+      "noise_qber": 0.018,
+      "transmission_drift": 0.001,
+      "noise_drift": 0.004,
+      "abrupt_transmission_change": [-0.0012, 0.0012],
+      "abrupt_noise_change": [-0.008, 0.008]
+    },
+    {
+      "name": "Channel 3",
+      "transmission": 0.0072,
+      "noise_qber": 0.012,
+      "transmission_drift": 0.0014,
+      "noise_drift": 0.003,
+      "abrupt_transmission_change": [-0.0018, 0.0018],
+      "abrupt_noise_change": [-0.006, 0.006]
+    },
+    {
+      "name": "Channel 4",
+      "transmission": 0.0047,
+      "noise_qber": 0.028,
+      "transmission_drift": 0.0008,
+      "noise_drift": 0.005,
+      "abrupt_transmission_change": [-0.001, 0.001],
+      "abrupt_noise_change": [-0.01, 0.01]
+    }
+  ],
+  "attacks": {
+    "intermittent_period": 10,
+    "intermittent_duty_cycle": 0.4,
+    "targeted_channel_indices": [2],
+    "evaluation_scenarios": [
+      "none",
+      "fixed",
+      "intermittent",
+      "targeted_fixed",
+      "targeted_intermittent"
+    ]
+  },
+  "analysis": {
+    "bootstrap_replicates": 2000,
+    "bootstrap_seed": 9000
+  },
+  "dqn": {
+    "hidden_units": 64,
+    "gamma": 0.95,
+    "learning_rate": 0.001,
+    "replay_capacity": 10000,
+    "batch_size": 64,
+    "warmup_steps": 128,
+    "epsilon_start": 1.0,
+    "epsilon_end": 0.05,
+    "epsilon_decay_steps": 2500,
+    "target_update_interval": 100
+  }
+}
